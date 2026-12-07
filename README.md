@@ -34,12 +34,14 @@ Sass.
 
 ```bash
 npm install
-npm start          # http://localhost:3000
+cp .env.example .env   # add your Firebase web-app values
+npm start              # http://localhost:3000
 ```
 
-Create a Firebase project and replace the config in
-`src/firebase/firebase.utils.js` with your own keys. Enable Email/Password auth and a
-Firestore `users` collection.
+Create a Firebase project, enable Email/Password auth and a Firestore `users`
+collection, then copy the web-app config from **Project settings → General → Your
+apps** into `.env`. The app refuses to start if any `REACT_APP_FIREBASE_*` value is
+missing.
 
 ## Project structure
 
@@ -59,8 +61,9 @@ src/
 ## Notes
 
 - Package data is static; there is no booking backend.
-- The committed Firebase config is a client key, but you should still use your own
-  project and restrict API-key usage in Google Cloud.
+- Firebase values now come from `.env` (git-ignored). The key committed in earlier
+  history is a client key, but you should still use your own project and restrict the
+  API key by HTTP referrer in Google Cloud.
 - Cart state is not persisted across reloads.
 
 ## Author
